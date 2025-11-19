@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <h1 class="mb-4 text-center">Your Shopping Bag</h1>
+
+        {% if cart_items %}
+        <div class="table-responsive mb-5">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 50%;">Product</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col" class="text-end">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                {% if item.variant.product.image %}
+                                <img src="{{ item.variant.product.image.url }}" alt="{{ item.variant.product.name }}"
+                                    style="width: 60px; height: 60px; object-fit: cover; margin-right: 15px;">
+                                {% else %}
+                                <img src="https://placehold.co/60x60?text=No+Img" alt="No Image"
+                                    style="width: 60px; height: 60px; object-fit: cover; margin-right: 15px;">
+                                {% endif %}
+                                <div>
+                                    <h6 class="mb-0">{{ item.variant.product.name }}</h6>
+                                    <small class="text-muted">
+                                        {% for val in item.variant.attribute_values.all %}
+                                        {{ val.attribute.name }}: {{ val.value }}{% if not forloop.last %}, {% endif %}
+                                        {% endfor %}
+                                    </small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${{ item.variant.final_price }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td class="text-end">${{ item.total_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="bg-light p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fw-bold">Subtotal</span>
+                        <span class="fw-bold">${{ total_price }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="cart-total">Total</span>
+                        <span class="cart-total text-accent">${{ total_price }}</span>
+                    </div>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="text-center py-5">
+            <p class="lead text-muted">Your bag is currently empty.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-outline-primary mt-3">Continue Shopping</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

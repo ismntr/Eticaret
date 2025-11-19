@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="text-center mb-5">
+            <h1 class="mb-3">Checkout</h1>
+            <p class="text-muted">Please enter your shipping details to complete your order.</p>
+        </div>
+
+        <div class="card p-4 shadow-sm border-0 bg-light">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label text-uppercase small fw-bold">Full Name</label>
+                        <input type="text" class="form-control rounded-0" id="full_name" name="full_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label text-uppercase small fw-bold">Address</label>
+                        <textarea class="form-control rounded-0" id="address" name="address" rows="3"
+                            required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label text-uppercase small fw-bold">City</label>
+                            <input type="text" class="form-control rounded-0" id="city" name="city" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="postal_code" class="form-label text-uppercase small fw-bold">Postal Code</label>
+                            <input type="text" class="form-control rounded-0" id="postal_code" name="postal_code"
+                                required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <button type="submit" class="btn btn-primary w-100 py-3">Complete Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
